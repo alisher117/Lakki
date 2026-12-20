@@ -11,7 +11,7 @@ export const HOME_CONTENT_QUERY = `{
     brandName, footerNote, contact { address, hours, phone, instagram }
   },
   "page": *[_type == "homePage" && language == $locale][0]{
-    hero { eyebrow, title, lead, primaryCta { label, href }, secondaryCta { label, href } },
+    hero { title, lead },
     pet { name, greeting },
     services { title, intro, "items": items[]->{ "id": _id, title, description, priceFrom, duration, "image": image ${IMAGE} } },
     process { title, lead, "image": image ${IMAGE}, steps[] { title, description } },
@@ -39,7 +39,6 @@ const image = z
       : null,
   );
 
-const link = z.object({ label: text, href: text }).nullish().transform((l) => l ?? { label: "", href: "" });
 const list = <T extends z.ZodType>(item: T) => z.array(item).nullish().transform((v) => v ?? []);
 
 const rawHomeContent = z.object({
@@ -55,7 +54,7 @@ const rawHomeContent = z.object({
     .nullable(),
   page: z
     .object({
-      hero: z.object({ eyebrow: text, title: text, lead: text, primaryCta: link, secondaryCta: link }).nullish(),
+      hero: z.object({ title: text, lead: text }).nullish(),
       pet: z.object({ name: text, greeting: text }).nullish(),
       services: z
         .object({

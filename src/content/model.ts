@@ -13,9 +13,6 @@ export const imageSchema = z.object({
 });
 export type ContentImage = z.infer<typeof imageSchema>;
 
-export const linkSchema = z.object({ label: z.string().min(1), href: z.string().min(1) });
-export type ContentLink = z.infer<typeof linkSchema>;
-
 export const siteSettingsSchema = z.object({
   brandName: z.string().min(1),
   contact: z.object({
@@ -49,11 +46,8 @@ export type Review = z.infer<typeof reviewSchema>;
 
 export const homePageSchema = z.object({
   hero: z.object({
-    eyebrow: z.string(),
     title: z.string().min(1),
     lead: z.string(),
-    primaryCta: linkSchema,
-    secondaryCta: linkSchema,
   }),
   pet: z.object({ name: z.string().min(1), greeting: z.string().min(1) }),
   services: z.object({ title: z.string().min(1), intro: z.string(), items: z.array(serviceSchema) }),

@@ -5,7 +5,7 @@ import type { HomeContent } from "./model";
 import { sanitySource } from "./sanity-source";
 import { seedSource } from "./seed-source";
 
-export type { ContentImage, ContentLink, HomeContent, HomePage, Review, Service, SiteSettings } from "./model";
+export type { ContentImage, HomeContent, HomePage, Review, Service, SiteSettings } from "./model";
 
 /** Cache tag on all content; the Sanity webhook route revalidates it when an editor publishes. */
 export const CONTENT_TAG = "content";

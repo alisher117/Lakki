@@ -19,7 +19,6 @@ export const text = {
   lead: "text-lead-sm font-medium text-plum md:text-lead",
   body: "text-body-sm font-medium md:text-body",
   small: "text-small font-semibold",
-  cap: "text-cap font-bold uppercase text-berry",
 } as const;
 
 export const container = "mx-auto w-full max-w-300 px-5 md:px-10";

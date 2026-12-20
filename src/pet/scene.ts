@@ -54,8 +54,13 @@ export type PetSceneOptions = {
 
 /** Portrait framing: the width of the scene, in model units, that fits across the stage (the cat is about 0.4 wide). */
 const PORTRAIT_FRAME_WIDTH = 0.52;
-/** Portrait framing: the height the camera aims at; the cat stands at 0 and its ears reach about 0.5. */
-const PORTRAIT_LOOK_Y = 0.24;
+/**
+ * Portrait framing: where the cat's feet (at height 0) appear, as a share of the stage's height from the top. Kept fixed
+ * so a taller stage adds room above the ears, where clips like play lift the head, rather than below the paws.
+ */
+const PORTRAIT_FEET_AT = 0.87;
+/** How far the camera sits above the point it aims at, for a slightly top-down view. */
+const PORTRAIT_CAMERA_RISE = 0.26;
 
 // Eye centres on the painted texture, in the model's own units (measured on the mesh).
 const EYES: readonly [number, number][] = [
@@ -109,8 +114,14 @@ export function createPetScene(canvas: HTMLCanvasElement, options: PetSceneOptio
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     if (camera.aspect < 1) {
-      camera.position.set(0, 0.5, PORTRAIT_FRAME_WIDTH / (2 * tanHalfFov * camera.aspect));
-      camera.lookAt(0, PORTRAIT_LOOK_Y, 0);
+      const distance = PORTRAIT_FRAME_WIDTH / (2 * tanHalfFov * camera.aspect);
+      // Raise the camera until the feet sit at PORTRAIT_FEET_AT: the angle down to them is the camera's own tilt
+      // plus their angle below the middle of the view.
+      const tilt = Math.atan(PORTRAIT_CAMERA_RISE / distance);
+      const feetBelowMiddle = Math.atan((2 * PORTRAIT_FEET_AT - 1) * tanHalfFov);
+      const height = distance * Math.tan(tilt + feetBelowMiddle);
+      camera.position.set(0, height, distance);
+      camera.lookAt(0, height - PORTRAIT_CAMERA_RISE, 0);
     } else {
       camera.position.set(0, 0.5, 1.5);
       camera.lookAt(0, 0.2, 0);

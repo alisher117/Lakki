@@ -1,5 +1,5 @@
 import { defineArrayMember, defineField, defineType, type StringRule } from "sanity";
-import { imageWithAlt, languageField, linkField } from "./fields";
+import { imageWithAlt, languageField } from "./fields";
 
 const required = { validation: (rule: StringRule) => rule.required() };
 
@@ -19,11 +19,8 @@ export const homePage = defineType({
       type: "object",
       group: "hero",
       fields: [
-        defineField({ name: "eyebrow", title: "Надзаголовок", type: "string" }),
         defineField({ name: "title", title: "Заголовок", type: "string", ...required }),
         defineField({ name: "lead", title: "Подзаголовок", type: "text", rows: 3 }),
-        linkField("primaryCta", "Главная кнопка"),
-        linkField("secondaryCta", "Вторая кнопка"),
       ],
     }),
     defineField({

@@ -64,6 +64,7 @@ export const ru = {
   services: {
     priceFrom: "от",
     book: "Записаться",
+    show: "Показать услугу",
   },
   results: {
     previous: "Предыдущее фото",

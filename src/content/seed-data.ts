@@ -19,11 +19,8 @@ const ru: HomeContent = {
   },
   page: {
     hero: {
-      eyebrow: "Груминг для кошек и собак",
       title: "Груминг, нежный как объятия",
       lead: "Купание, стрижка и полный спа-день для кошек и собак — бережно, спокойно и без спешки.",
-      primaryCta: { label: "Записаться", href: "#book" },
-      secondaryCta: { label: "Наши услуги", href: "#services" },
     },
     pet: { name: "Лакки", greeting: "Привет! Я Лакки. Погладь меня!" },
     services: {

@@ -9,7 +9,7 @@ const img = (url: string) => ({ alt: "фото", asset: { url, metadata: { dimen
 const result = {
   site: { brandName: "Lakki", footerNote: null, contact: { address: "ул. Абая, 1", hours: null, phone: "+7 701 000 00 00", instagram: null } },
   page: {
-    hero: { eyebrow: null, title: "Груминг", lead: "Нежно", primaryCta: { label: "Записаться", href: "#book" }, secondaryCta: { label: "Услуги", href: "#services" } },
+    hero: { title: "Груминг", lead: "Нежно" },
     pet: { name: "Лакки", greeting: "Привет!" },
     services: { title: "Услуги", intro: null, items: [{ id: "s1", title: "Купание", description: null, priceFrom: "5 000 ₸", duration: null, image: img("https://cdn.sanity.io/a.jpg") }] },
     process: { title: "Процесс", lead: null, image: img("https://cdn.sanity.io/b.jpg"), steps: null },

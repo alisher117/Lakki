@@ -29,14 +29,3 @@ export const imageWithAlt = (name: string, title: string, required = true) =>
     ],
     validation: (rule) => (required ? rule.required() : rule),
   });
-
-export const linkField = (name: string, title: string) =>
-  defineField({
-    name,
-    title,
-    type: "object",
-    fields: [
-      defineField({ name: "label", title: "Текст", type: "string", validation: (rule) => rule.required() }),
-      defineField({ name: "href", title: "Ссылка", type: "string", description: "Например, #book или https://…", validation: (rule) => rule.required() }),
-    ],
-  });

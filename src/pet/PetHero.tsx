@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type ComponentType, type SVGP
 import type { HomePage } from "@/content";
 import type { Dictionary } from "@/i18n";
 import { BathIcon, BubbleShape, FeedIcon, FishShape, HeartShape, PatIcon, PlayIcon, StarShape } from "@/ui/icons";
-import { button, text } from "@/ui/styles";
+import { text } from "@/ui/styles";
 import { petActions, type PetAction } from "./model";
 import { createPetScene, type PetScene } from "./scene";
 import { usePet } from "./use-pet";
@@ -94,17 +94,8 @@ export function PetHero({ hero, pet, dict }: Props) {
       {/* Headline: beside the cat on wide screens, above it otherwise */}
       <div className="w-full xl:absolute xl:inset-x-0 xl:top-101 xl:z-10 xl:-translate-y-1/2">
         <div className="mx-auto flex max-w-170 flex-col items-center gap-3 px-5 pt-3 text-center md:gap-4 xl:max-w-320 xl:items-start xl:px-8 xl:text-left">
-          <p className={text.cap}>{hero.eyebrow}</p>
           <h1 className={`${text.display} xl:max-w-90`}>{hero.title}</h1>
           <p className={`${text.lead} xl:max-w-90`}>{hero.lead}</p>
-          <div className="mt-1 flex flex-wrap justify-center gap-3">
-            <a className={button.dark} href={hero.primaryCta.href}>
-              {hero.primaryCta.label}
-            </a>
-            <a className={button.light} href={hero.secondaryCta.href}>
-              {hero.secondaryCta.label}
-            </a>
-          </div>
         </div>
       </div>
 
@@ -117,14 +108,14 @@ export function PetHero({ hero, pet, dict }: Props) {
           <span aria-hidden className="absolute -bottom-1.5 left-1/2 -ml-1.5 size-3.5 rotate-45 rounded-xs bg-white xl:bottom-4 xl:-left-1.5 xl:ml-0" />
         </p>
 
-        <div ref={stageRef} onClick={() => perform("pat")} className="relative h-117 w-full cursor-pointer touch-pan-y md:h-150 xl:h-190">
+        <div ref={stageRef} onClick={() => perform("pat")} className="relative h-132 w-full cursor-pointer touch-pan-y md:h-150 xl:h-190">
           <Image
             src="/images/lakki-poster.png"
             alt=""
             width={453}
             height={536}
             priority
-            className={`pointer-events-none absolute bottom-1/10 left-1/2 h-4/5 w-auto -translate-x-1/2 transition-opacity duration-400 sm:bottom-1/4 sm:h-5/8 md:bottom-1/5 md:h-2/3 ${loaded ? "opacity-0" : "opacity-100"}`}
+            className={`pointer-events-none absolute bottom-1/11 left-1/2 h-auto w-4/5 -translate-x-1/2 transition-opacity duration-400 sm:bottom-1/4 sm:h-5/8 sm:w-auto md:bottom-1/5 md:h-2/3 ${loaded ? "opacity-0" : "opacity-100"}`}
           />
           <canvas ref={canvasRef} role="img" aria-label={t.canvasLabel} className="absolute inset-0 block size-full mask-b-from-90%" />
           {particles.map((p) => {

@@ -3,6 +3,7 @@ import { BookingForm } from "@/booking/BookingForm";
 import { BookServiceLink } from "@/booking/BookServiceLink";
 import type { HomePage, SiteSettings } from "@/content";
 import type { Dictionary } from "@/i18n";
+import { CardDeck } from "./CardDeck";
 import { QuoteMark } from "./icons";
 import { ResultsCarousel } from "./ResultsCarousel";
 import { button, container, swipeRow, text } from "./styles";
@@ -16,10 +17,18 @@ export function ServicesSection({ services, dict }: { services: HomePage["servic
         <h2 className={text.h2}>{services.title}</h2>
         <p className={`${text.lead} max-w-105`}>{services.intro}</p>
       </div>
-      <div className={`${swipeRow} md:grid-cols-3 md:gap-6`}>
+      <CardDeck gridClassName="md:grid-cols-3 md:gap-6" showLabel={dict.show}>
         {services.items.map((s) => (
-          <article key={s.id} className="flex w-70 shrink-0 snap-start flex-col overflow-hidden rounded-card bg-white md:w-auto">
-            <Image src={s.image.url} alt={s.image.alt} width={s.image.width} height={s.image.height} sizes="(min-width: 768px) 33vw, 280px" className="h-55 w-full object-cover md:h-75" />
+          <article key={s.id} className="flex w-full flex-col overflow-hidden rounded-card bg-white">
+            <Image
+              src={s.image.url}
+              alt={s.image.alt}
+              width={s.image.width}
+              height={s.image.height}
+              sizes="(min-width: 768px) 33vw, 100vw"
+              draggable={false}
+              className="h-55 w-full object-cover md:h-75"
+            />
             <div className="flex grow flex-col gap-2.5 p-5 md:p-6">
               <h3 className={text.h3}>{s.title}</h3>
               <p className={`${text.body} text-plum`}>{s.description}</p>
@@ -35,7 +44,7 @@ export function ServicesSection({ services, dict }: { services: HomePage["servic
             </div>
           </article>
         ))}
-      </div>
+      </CardDeck>
     </section>
   );
 }
