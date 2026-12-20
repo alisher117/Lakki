@@ -44,7 +44,7 @@ function BookingRound({ services, dict, onAgain }: Props & { onAgain: () => void
   }
 
   return (
-    <form action={action} noValidate className="grid content-start gap-4.5 md:grid-cols-2">
+    <form action={action} noValidate className="grid min-w-0 grid-cols-1 content-start gap-4.5 md:grid-cols-2">
       <Field label={dict.petName} htmlFor="petName">
         <input
           id="petName"
@@ -105,7 +105,8 @@ function BookingRound({ services, dict, onAgain }: Props & { onAgain: () => void
           defaultValue={values.preferredDate}
           aria-invalid={Boolean(errors.preferredDate)}
           aria-describedby={describedBy("preferredDate")}
-          className={inputClass}
+          // iOS gives native date inputs a minimum width wider than a phone's field: drop the native look so it fits.
+          className={`${inputClass} block min-w-0 appearance-none`}
         />
         {error("preferredDate")}
       </Field>
@@ -142,7 +143,7 @@ function BookingRound({ services, dict, onAgain }: Props & { onAgain: () => void
 
 function Field({ label, htmlFor, wide, children }: { label: string; htmlFor: string; wide?: boolean; children: ReactNode }) {
   return (
-    <div className={`flex flex-col gap-2 ${wide ? "md:col-span-2" : ""}`}>
+    <div className={`flex min-w-0 flex-col gap-2 ${wide ? "md:col-span-2" : ""}`}>
       <label htmlFor={htmlFor} className="text-small font-semibold">
         {label}
       </label>

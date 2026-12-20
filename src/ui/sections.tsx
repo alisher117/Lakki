@@ -131,7 +131,7 @@ export function BookingSection({
 
   return (
     <section id="book" className={`${container} scroll-mt-30 lg:scroll-mt-24 pt-10 pb-16 md:pt-18 md:pb-24`}>
-      <div className="grid gap-10 rounded-card bg-white p-6 md:rounded-panel md:p-12 lg:grid-cols-2 lg:gap-12">
+      <div className="grid grid-cols-1 gap-10 rounded-card bg-white p-6 md:rounded-panel md:p-12 lg:grid-cols-2 lg:gap-12">
         <div id="contact" className="flex scroll-mt-30 lg:scroll-mt-24 flex-col gap-5">
           <h2 className={text.h2}>{booking.title}</h2>
           <p className={text.lead}>{booking.lead}</p>
