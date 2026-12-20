@@ -71,6 +71,9 @@ export const ru = {
     next: "Следующее фото",
     show: "Показать фото",
   },
+  reviews: {
+    show: "Показать отзыв",
+  },
   booking: {
     petName: "Кличка питомца",
     petNamePlaceholder: "например, Каспер",

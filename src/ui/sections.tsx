@@ -6,7 +6,7 @@ import type { Dictionary } from "@/i18n";
 import { CardDeck } from "./CardDeck";
 import { QuoteMark } from "./icons";
 import { ResultsCarousel } from "./ResultsCarousel";
-import { button, container, swipeRow, text } from "./styles";
+import { button, container, text } from "./styles";
 
 /** Server-rendered sections of the home page, in page order. */
 
@@ -91,18 +91,18 @@ export function ResultsSection({ results, dict }: { results: HomePage["results"]
   );
 }
 
-export function ReviewsSection({ reviews }: { reviews: HomePage["reviews"] }) {
+export function ReviewsSection({ reviews, dict }: { reviews: HomePage["reviews"]; dict: Dictionary["reviews"] }) {
   return (
     <section id="reviews" className={`${container} flex scroll-mt-30 lg:scroll-mt-24 flex-col gap-8 py-10 md:gap-10 md:py-18`}>
       <h2 className={`${text.h2} md:text-center`}>{reviews.title}</h2>
-      <div className={`${swipeRow} md:grid-cols-3 md:gap-6`}>
+      <CardDeck gridClassName="md:grid-cols-3 md:gap-6" showLabel={dict.show}>
         {reviews.items.map((r) => (
-          <figure key={r.id} className="m-0 flex w-72 shrink-0 snap-start flex-col gap-5 rounded-card bg-white p-6 md:w-auto md:p-7">
+          <figure key={r.id} className="m-0 flex w-full flex-col gap-5 rounded-card bg-white p-6 md:p-7">
             <QuoteMark className="text-rose" />
             <blockquote className={`${text.body} m-0 grow`}>{r.quote}</blockquote>
             <figcaption className="flex items-center gap-3 border-t border-petal pt-4">
               {r.avatar ? (
-                <Image src={r.avatar.url} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
+                <Image src={r.avatar.url} alt="" width={44} height={44} draggable={false} className="size-11 rounded-full object-cover" />
               ) : (
                 <span aria-hidden className="flex size-11 items-center justify-center rounded-full bg-blush font-bold">
                   {initials(r.clientName)}
@@ -115,7 +115,7 @@ export function ReviewsSection({ reviews }: { reviews: HomePage["reviews"] }) {
             </figcaption>
           </figure>
         ))}
-      </div>
+      </CardDeck>
     </section>
   );
 }

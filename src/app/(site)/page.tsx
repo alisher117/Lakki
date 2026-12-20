@@ -16,7 +16,7 @@ export default async function HomePage() {
         <ServicesSection services={page.services} dict={dict.services} />
         <ProcessSection process={page.process} />
         <ResultsSection results={page.results} dict={dict.results} />
-        <ReviewsSection reviews={page.reviews} />
+        <ReviewsSection reviews={page.reviews} dict={dict.reviews} />
         <BookingSection booking={page.booking} site={site} services={page.services.items.map((s) => s.title)} dict={dict.booking} />
       </main>
       <SiteFooter site={site} nav={dict.nav} />

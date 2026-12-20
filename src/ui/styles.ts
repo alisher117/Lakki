@@ -22,6 +22,3 @@ export const text = {
 } as const;
 
 export const container = "mx-auto w-full max-w-300 px-5 md:px-10";
-
-/** Horizontal swipe list on phones that becomes a grid from `md` up. */
-export const swipeRow = "-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-3 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0";
