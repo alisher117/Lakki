@@ -93,13 +93,13 @@ export function PetHero({ hero, pet, dict }: Props) {
     <section aria-label={t.sectionLabel} className="relative flex flex-col items-center gap-1 pt-3 pb-10 md:pt-6 md:pb-16">
       {/* Headline: beside the cat on wide screens, above it otherwise */}
       <div className="w-full xl:absolute xl:inset-x-0 xl:top-101 xl:z-10 xl:-translate-y-1/2">
-        <div className="mx-auto flex max-w-170 flex-col items-center gap-3 px-5 pt-3 text-center md:gap-4 xl:max-w-320 xl:items-start xl:px-8 xl:text-left">
+        <div className="scroll-outro mx-auto flex max-w-170 flex-col items-center gap-3 px-5 pt-3 text-center md:gap-4 xl:max-w-320 xl:items-start xl:px-8 xl:text-left">
           <h1 className={`${text.display} xl:max-w-90`}>{hero.title}</h1>
           <p className={`${text.lead} xl:max-w-90`}>{hero.lead}</p>
         </div>
       </div>
 
-      <div className="relative w-full">
+      <div className="scroll-outro relative w-full">
         <p
           role="status"
           className="relative mx-auto mt-5 w-fit max-w-75 rounded-bubble bg-white px-4 py-3 text-center text-body-sm font-semibold text-ink shadow-bubble xl:absolute xl:top-24 xl:left-1/2 xl:z-10 xl:mt-0 xl:ml-47 xl:max-w-60 xl:text-left"
@@ -135,7 +135,7 @@ export function PetHero({ hero, pet, dict }: Props) {
       </div>
 
       <div className="relative z-10 -mt-6 flex w-full flex-col md:-mt-12 xl:-mt-32 items-stretch gap-4 px-5 md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-5">
-        <div className="flex justify-between gap-1 rounded-card border border-white bg-white/75 px-3 py-3 backdrop-blur-md md:justify-center md:gap-6 md:rounded-full md:px-7">
+        <div className="scroll-outro flex justify-between gap-1 rounded-card border border-white bg-white/75 px-3 py-3 backdrop-blur-md md:justify-center md:gap-6 md:rounded-full md:px-7">
           {petActions.map((action) => {
             const Icon = ACTION_ICONS[action];
             return (
@@ -155,7 +155,7 @@ export function PetHero({ hero, pet, dict }: Props) {
           })}
         </div>
 
-        <div role="group" aria-label={t.statusLabel} className="flex flex-col gap-2 rounded-card border border-white bg-white/75 px-5 py-3 backdrop-blur-md md:min-w-60">
+        <div role="group" aria-label={t.statusLabel} className="scroll-outro flex flex-col gap-2 rounded-card border border-white bg-white/75 px-5 py-3 backdrop-blur-md md:min-w-60">
           <div className="flex items-center justify-between gap-3">
             <span className={text.small}>{pet.name}</span>
             <span className="rounded-full bg-blush-soft px-2.5 py-1 text-cap font-bold text-berry">{t.moods[snapshot.mood]}</span>

@@ -10,5 +10,7 @@ All styling is Tailwind utilities in `className`, built from tokens in the `@the
 
 The one exception is geometry known only at runtime — a meter's fill width, a particle's position and delay — which goes through the `style` prop.
 
+Scroll-driven animation (`animation-timeline`, `animation-range`) has no Tailwind utilities, so `globals.css` defines it once with `@utility`, next to the tokens: `scroll-reveal` (a section's intro and outro) and `scroll-outro` (outro only, for the hero). Components use them like any other utility; a new `@utility` is reviewed once, like a new token, and only for a CSS feature Tailwind cannot express.
+
 ## Consequences
 A new size or colour is a new token, reviewed once. `grep -rnE 'className=.*\[' src` should return nothing.
