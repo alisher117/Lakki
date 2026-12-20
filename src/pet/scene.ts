@@ -52,6 +52,11 @@ export type PetSceneOptions = {
   onRub?: () => void;
 };
 
+/** Portrait framing: the width of the scene, in model units, that fits across the stage (the cat is about 0.4 wide). */
+const PORTRAIT_FRAME_WIDTH = 0.52;
+/** Portrait framing: the height the camera aims at; the cat stands at 0 and its ears reach about 0.5. */
+const PORTRAIT_LOOK_Y = 0.24;
+
 // Eye centres on the painted texture, in the model's own units (measured on the mesh).
 const EYES: readonly [number, number][] = [
   [-0.0573, 0.3393],
@@ -94,14 +99,22 @@ export function createPetScene(canvas: HTMLCanvasElement, options: PetSceneOptio
   scene.add(pivot);
 
   // --- framing ---
+  // Wide stages keep the camera at a fixed distance, so the cat keeps its height. Portrait stages (phones) frame the cat
+  // by width instead, so it fills most of the screen, and aim lower, so it stands near the buttons under the stage.
   const stage = canvas.parentElement ?? canvas;
+  const tanHalfFov = Math.tan((camera.fov * Math.PI) / 360);
   const fit = () => {
     const w = stage.clientWidth || 1;
     const h = stage.clientHeight || 1;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    camera.position.set(0, 0.5, 1.5 * Math.max(1, 0.9 / camera.aspect));
-    camera.lookAt(0, 0.2, 0);
+    if (camera.aspect < 1) {
+      camera.position.set(0, 0.5, PORTRAIT_FRAME_WIDTH / (2 * tanHalfFov * camera.aspect));
+      camera.lookAt(0, PORTRAIT_LOOK_Y, 0);
+    } else {
+      camera.position.set(0, 0.5, 1.5);
+      camera.lookAt(0, 0.2, 0);
+    }
     camera.updateProjectionMatrix();
   };
   fit();

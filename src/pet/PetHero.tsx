@@ -124,7 +124,7 @@ export function PetHero({ hero, pet, dict }: Props) {
             width={453}
             height={536}
             priority
-            className={`pointer-events-none absolute bottom-1/4 left-1/2 h-5/8 w-auto -translate-x-1/2 transition-opacity duration-400 md:bottom-1/5 md:h-2/3 ${loaded ? "opacity-0" : "opacity-100"}`}
+            className={`pointer-events-none absolute bottom-1/10 left-1/2 h-4/5 w-auto -translate-x-1/2 transition-opacity duration-400 sm:bottom-1/4 sm:h-5/8 md:bottom-1/5 md:h-2/3 ${loaded ? "opacity-0" : "opacity-100"}`}
           />
           <canvas ref={canvasRef} role="img" aria-label={t.canvasLabel} className="absolute inset-0 block size-full mask-b-from-90%" />
           {particles.map((p) => {
@@ -143,8 +143,8 @@ export function PetHero({ hero, pet, dict }: Props) {
         </div>
       </div>
 
-      <div className="relative z-10 mt-2 flex w-full flex-col md:-mt-12 xl:-mt-32 items-stretch gap-4 px-5 md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-5">
-        <div className="flex justify-between gap-6 rounded-card border border-white bg-white/75 px-5 py-3 backdrop-blur-md md:justify-center md:rounded-full md:px-7">
+      <div className="relative z-10 -mt-6 flex w-full flex-col md:-mt-12 xl:-mt-32 items-stretch gap-4 px-5 md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-5">
+        <div className="flex justify-between gap-1 rounded-card border border-white bg-white/75 px-3 py-3 backdrop-blur-md md:justify-center md:gap-6 md:rounded-full md:px-7">
           {petActions.map((action) => {
             const Icon = ACTION_ICONS[action];
             return (
@@ -153,7 +153,7 @@ export function PetHero({ hero, pet, dict }: Props) {
                 type="button"
                 onClick={() => perform(action)}
                 aria-label={t.actionLabels[action]}
-                className="group flex min-w-15 cursor-pointer flex-col items-center gap-1.5 text-small font-bold text-ink focus-visible:outline-none"
+                className="group flex min-w-15 cursor-pointer flex-col items-center gap-1.5 text-cap font-bold tracking-normal text-ink focus-visible:outline-none md:text-small"
               >
                 <span className="flex size-13 items-center justify-center rounded-full border-2 border-petal bg-white transition group-hover:border-ink group-hover:bg-ink group-hover:text-white group-focus-visible:outline-3 group-focus-visible:outline-offset-2 group-focus-visible:outline-berry group-active:scale-92 motion-reduce:transition-none">
                   <Icon />
