@@ -15,3 +15,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Lakki project rules
+
+- Read `CONTEXT.md` (domain words) and `docs/adr/` (decisions) before changing structure. Use their vocabulary.
+- Styling: Tailwind theme utilities in `className` only. No arbitrary values (`[…]`), no custom CSS classes; add a token to `@theme` in `src/app/globals.css` instead. Runtime geometry only through `style` (ADR 0003).
+- Default and only locale is Russian. Visible text comes from Sanity content or the dictionary in `src/i18n/dictionaries/ru.ts`, never hard-coded in components.
+- Components get `HomeContent` types, never Sanity documents (ADR 0001). Keep `SANITY_API_WRITE_TOKEN` server-only.
+- Pet rules belong in `src/pet/model.ts` with tests; three.js code in `src/pet/scene.ts` (ADR 0004).
+- Before finishing: `npm run typecheck && npm test && npm run lint && npm run build`.

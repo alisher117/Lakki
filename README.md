@@ -1,36 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Lakki — сайт груминг-салона
 
-## Getting Started
+Next.js 16 (App Router, Cache Components) · TypeScript · Tailwind CSS 4 · Sanity 7 (Studio at `/studio`) · three.js (interactive 3D cat Lakki).
+The site is in Russian; the structure is ready for more languages.
 
-First, run the development server:
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000, works without Sanity (seed content)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Connecting Sanity
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Create a project: `npx sanity@latest init --env .env.local` (or at sanity.io/manage). Copy `.env.example` to `.env.local` and fill in `NEXT_PUBLIC_SANITY_PROJECT_ID`.
+2. In sanity.io/manage → API: add `http://localhost:3000` (and the production address) to **CORS origins** with credentials; create a token with **Editor** rights → `SANITY_API_WRITE_TOKEN`.
+3. Copy the starter content and photos: `npm run seed`.
+4. Edit at `http://localhost:3000/studio`. Replace every `[BRACKETED]` placeholder (prices, address, hours, reviews) with real details. Publish real reviews only with the client's consent.
+5. Production: add a webhook in sanity.io/manage → API → Webhooks: `POST https://<site>/api/revalidate`, on create/update/delete, with a secret → `SANITY_REVALIDATE_SECRET`. Published changes then appear within seconds (otherwise within an hour).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without a write token, booking requests are printed to the server log; with one they appear in the Studio under **Заявки**.
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| | |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js |
+| `npm run typecheck` | `tsc --noEmit` |
+| `npm test` | Vitest: pet model, booking validation, content mapping |
+| `npm run lint` | ESLint |
+| `npm run seed` | Copy seed content into Sanity |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/(site)/        page and layout of the public site
+  app/studio/        embedded Sanity Studio
+  app/api/revalidate Sanity webhook → revalidateTag("content")
+  content/           content model + content source (Sanity | seed)
+  pet/               Lakki: pure model, three.js scene, hero component
+  booking/           booking request validation, inbox (Sanity | log), form
+  i18n/              locales and interface dictionaries
+  sanity/            env, clients, schemas, Studio structure
+  ui/                header, sections, carousel, icons, shared utility strings
+public/models/lakki.glb   rigged cat (head, ears, tail, paws; clips idle/pat/feed/play/bath)
+```
 
-## Deploy on Vercel
+Domain words are defined in `CONTEXT.md`; architecture decisions are in `docs/adr/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Styling rule
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Only Tailwind utilities built from the theme tokens in `src/app/globals.css`: no arbitrary values like `w-[123px]`, no custom classes. See ADR 0003.

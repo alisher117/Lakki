@@ -1,26 +1,113 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Lakki design tokens. Every colour, font, size, radius, shadow and animation the site uses lives here,
+ * so components style themselves with theme utilities only (see docs/adr/0003-tailwind-theme-only-styling.md).
+ */
+@theme {
+  /* Colour */
+  --color-blush: #fac3df; /* page background */
+  --color-blush-soft: #fff0f7;
+  --color-blush-mist: #fff7fb;
+  --color-paw: #f7b4d5; /* background pattern */
+  --color-rose: #f08dbc;
+  --color-rose-line: #efa7c9;
+  --color-petal: #f6d6e5;
+  --color-petal-line: #ebc3d7;
+  --color-dot: #e89bc0;
+  --color-ink: #1c1219; /* text, primary buttons */
+  --color-plum: #4e3d48; /* secondary text, 6.6:1 on blush */
+  --color-berry: #a3164f; /* eyebrows, numbers, hover */
+  --color-mauve: #e9cfdc; /* text on ink */
+  --color-heart: #e0307a;
+  --color-fish: #f29e4c;
+  --color-star: #ffc83d;
+  --color-bubble: #9fd8f0;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Type: Unbounded for headings, Montserrat for everything else (both include Cyrillic) */
+  --font-display: "Unbounded Variable", "Unbounded", sans-serif;
+  --font-sans: "Montserrat Variable", "Montserrat", system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --text-display: 4rem;
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.02em;
+  --text-display-md: 3.5rem;
+  --text-display-md--line-height: 1.06;
+  --text-display-md--letter-spacing: -0.02em;
+  --text-display-sm: 2rem;
+  --text-display-sm--line-height: 1.1;
+  --text-display-sm--letter-spacing: -0.02em;
+  --text-h2: 2.75rem;
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.015em;
+  --text-h2-sm: 1.75rem;
+  --text-h2-sm--line-height: 1.12;
+  --text-h2-sm--letter-spacing: -0.015em;
+  --text-h3: 1.25rem;
+  --text-h3--line-height: 1.25;
+  --text-h3-sm: 1.125rem;
+  --text-h3-sm--line-height: 1.25;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.6;
+  --text-lead-sm: 1rem;
+  --text-lead-sm--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.6;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.45;
+  --text-cap: 0.75rem;
+  --text-cap--line-height: 1.3;
+  --text-cap--letter-spacing: 0.1em;
+
+  /* Shape */
+  --radius-field: 0.875rem; /* inputs */
+  --radius-bubble: 1.125rem;
+  --radius-card: 1.75rem; /* cards */
+  --radius-panel: 2.25rem; /* large panels */
+
+  --shadow-soft: 0 10px 30px rgb(163 22 79 / 0.1);
+  --shadow-bubble: 0 10px 24px rgb(163 22 79 / 0.14);
+  --shadow-lift: 0 20px 40px rgb(120 20 70 / 0.22);
+  --shadow-float: 0 6px 18px rgb(20 60 70 / 0.18);
+
+  --background-image-paws: url("/patterns/paws.svg");
+
+  /* Particles above the pet: hearts and stars float up, the fish drops to its mouth */
+  --animate-float: lakki-float 1.6s ease-out both;
+  --animate-drop: lakki-drop 1s cubic-bezier(0.5, 0, 0.8, 0.6) both;
+
+  @keyframes lakki-float {
+    from {
+      transform: translateY(20px) scale(0.4);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      transform: translateY(-110px) scale(0.9);
+      opacity: 0;
+    }
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @keyframes lakki-drop {
+    from {
+      transform: translateY(-40px);
+      opacity: 0;
+    }
+    20% {
+      opacity: 1;
+    }
+    85% {
+      transform: translateY(190px);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(200px) scale(0.2);
+      opacity: 0;
+    }
+  }
 }
