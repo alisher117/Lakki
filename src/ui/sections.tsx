@@ -11,7 +11,7 @@ import { button, container, swipeRow, text } from "./styles";
 
 export function ServicesSection({ services, dict }: { services: HomePage["services"]; dict: Dictionary["services"] }) {
   return (
-    <section id="services" className={`${container} flex scroll-mt-26 lg:scroll-mt-24 flex-col gap-6 py-10 md:gap-10 md:py-18`}>
+    <section id="services" className={`${container} flex scroll-mt-16 lg:scroll-mt-24 flex-col gap-6 py-10 md:gap-10 md:py-18`}>
       <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-4">
         <h2 className={text.h2}>{services.title}</h2>
         <p className={`${text.lead} max-w-105`}>{services.intro}</p>
@@ -42,7 +42,7 @@ export function ServicesSection({ services, dict }: { services: HomePage["servic
 
 export function ProcessSection({ process }: { process: HomePage["process"] }) {
   return (
-    <section id="process" className={`${container} grid scroll-mt-26 lg:scroll-mt-24 items-center gap-8 py-10 md:py-18 lg:grid-cols-2 lg:gap-14`}>
+    <section id="process" className={`${container} grid scroll-mt-16 lg:scroll-mt-24 items-center gap-8 py-10 md:py-18 lg:grid-cols-2 lg:gap-14`}>
       <Image
         src={process.image.url}
         alt={process.image.alt}
@@ -72,7 +72,7 @@ export function ProcessSection({ process }: { process: HomePage["process"] }) {
 
 export function ResultsSection({ results, dict }: { results: HomePage["results"]; dict: Dictionary["results"] }) {
   return (
-    <section id="results" className="flex scroll-mt-26 lg:scroll-mt-24 flex-col items-center gap-8 overflow-hidden py-10 md:gap-10 md:py-18">
+    <section id="results" className="flex scroll-mt-16 lg:scroll-mt-24 flex-col items-center gap-8 overflow-hidden py-10 md:gap-10 md:py-18">
       <div className={`${container} flex flex-col gap-3 md:items-center md:text-center`}>
         <h2 className={text.h2}>{results.title}</h2>
         <p className={text.lead}>{results.subtitle}</p>
@@ -84,7 +84,7 @@ export function ResultsSection({ results, dict }: { results: HomePage["results"]
 
 export function ReviewsSection({ reviews }: { reviews: HomePage["reviews"] }) {
   return (
-    <section id="reviews" className={`${container} flex scroll-mt-26 lg:scroll-mt-24 flex-col gap-8 py-10 md:gap-10 md:py-18`}>
+    <section id="reviews" className={`${container} flex scroll-mt-16 lg:scroll-mt-24 flex-col gap-8 py-10 md:gap-10 md:py-18`}>
       <h2 className={`${text.h2} md:text-center`}>{reviews.title}</h2>
       <div className={`${swipeRow} md:grid-cols-3 md:gap-6`}>
         {reviews.items.map((r) => (
@@ -130,9 +130,9 @@ export function BookingSection({
   ].filter((c) => c.value);
 
   return (
-    <section id="book" className={`${container} scroll-mt-26 lg:scroll-mt-24 pt-10 pb-16 md:pt-18 md:pb-24`}>
+    <section id="book" className={`${container} scroll-mt-16 lg:scroll-mt-24 pt-10 pb-16 md:pt-18 md:pb-24`}>
       <div className="grid gap-10 rounded-card bg-white p-6 md:rounded-panel md:p-12 lg:grid-cols-2 lg:gap-12">
-        <div id="contact" className="flex scroll-mt-26 lg:scroll-mt-24 flex-col gap-5">
+        <div id="contact" className="flex scroll-mt-16 lg:scroll-mt-24 flex-col gap-5">
           <h2 className={text.h2}>{booking.title}</h2>
           <p className={text.lead}>{booking.lead}</p>
           <dl className="mt-3 grid grid-cols-3 gap-x-4 gap-y-3.5 text-body">

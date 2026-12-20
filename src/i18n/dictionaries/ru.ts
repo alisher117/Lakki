@@ -10,6 +10,7 @@ export const ru = {
   nav: {
     label: "Основное меню",
     footerLabel: "Меню в подвале",
+    sectionsLabel: "Разделы",
     services: "Услуги",
     process: "Процесс",
     results: "Результаты",
@@ -17,6 +18,8 @@ export const ru = {
     contact: "Контакты",
     book: "Записаться",
     bookShort: "Запись",
+    openMenu: "Открыть меню",
+    closeMenu: "Закрыть меню",
     home: "Lakki — на главную",
   },
   pet: {
