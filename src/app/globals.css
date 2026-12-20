@@ -57,6 +57,8 @@
   --text-body-sm--line-height: 1.6;
   --text-small: 0.875rem;
   --text-small--line-height: 1.45;
+  --text-chip: 0.8125rem; /* section buttons under the phone header */
+  --text-chip--line-height: 1.2;
   --text-cap: 0.75rem;
   --text-cap--line-height: 1.3;
   --text-cap--letter-spacing: 0.1em;

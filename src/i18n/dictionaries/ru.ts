@@ -17,8 +17,6 @@ export const ru = {
     contact: "Контакты",
     book: "Записаться",
     bookShort: "Запись",
-    openMenu: "Открыть меню",
-    closeMenu: "Закрыть меню",
     home: "Lakki — на главную",
   },
   pet: {
