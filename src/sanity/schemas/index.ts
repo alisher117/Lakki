@@ -6,5 +6,5 @@ import { siteSettings } from "./site-settings";
 
 export const schemaTypes = [siteSettings, homePage, service, review, bookingRequest];
 
-/** One document per locale; their ids are `<type>-<locale>` (see scripts/seed.ts). */
+/** One document per locale; their ids are `<type>-<locale>` (see scripts/seed.mts). */
 export const singletonTypes = new Set(["siteSettings", "homePage"]);
