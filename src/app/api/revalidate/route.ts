@@ -5,8 +5,8 @@ import { CONTENT_TAG } from "@/content";
 
 /**
  * Sanity webhook: refreshes the cached content when an editor publishes.
- * Set it up in sanity.io/manage → API → Webhooks: POST to https://<site>/api/revalidate,
- * trigger on create/update/delete, with the secret from SANITY_REVALIDATE_SECRET.
+ * Set up in sanity.io/manage → API → Webhooks as «Lakki site refresh»: POST to https://<site>/api/revalidate on
+ * create/update/delete of anything but booking requests, signed with the secret in SANITY_REVALIDATE_SECRET.
  */
 export async function POST(request: NextRequest) {
   const secret = process.env.SANITY_REVALIDATE_SECRET;
@@ -16,6 +16,8 @@ export async function POST(request: NextRequest) {
   if (!isValidSignature) return NextResponse.json({ message: "Invalid signature" }, { status: 401 });
   if (body?._type === "bookingRequest") return NextResponse.json({ revalidated: false });
 
-  revalidateTag(CONTENT_TAG, "max");
+  // Expire now rather than serve stale-while-revalidate: the next visitor, often the editor checking their change,
+  // already gets the published content.
+  revalidateTag(CONTENT_TAG, { expire: 0 });
   return NextResponse.json({ revalidated: true, type: body?._type ?? null });
 }
