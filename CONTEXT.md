@@ -22,5 +22,5 @@ The words this codebase uses for the salon's website. Code, comments, ADRs and r
 - **Decay** — stats falling while Lakki is left alone; time counts from when the pet is first shown.
 - **Hint** — the line Lakki says once when a stat runs low (“В животике урчит…”), until the next action.
 - **Booking request** — what a visitor sends from the booking form: pet name, pet type, service, preferred date, phone (normalised to `+7XXXXXXXXXX`). `src/booking/request.ts`.
-- **Booking inbox** — where booking requests end up. Seam with two adapters: Sanity (a `bookingRequest` document) and the server log. `src/booking/inbox.ts`.
+- **Booking inbox** — where booking requests end up. Seam with two adapters: Sanity (a `bookingRequest` document under the private id path `bookingRequest.`) and the server log, optionally followed by a **booking notice** in the staff's Telegram chat. `src/booking/inbox.ts`.
 - **Salon day** — today's date in Kazakhstan (Asia/Almaty), used to reject past dates.

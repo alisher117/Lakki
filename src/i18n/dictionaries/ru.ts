@@ -104,6 +104,14 @@ export const ru = {
       phone: "Телефон",
       instagram: "Instagram",
     },
+    /** The Telegram message the staff get for a new request. */
+    notice: {
+      title: "🐾 Новая заявка",
+      phone: "Телефон",
+      noDate: "не выбрана",
+      whatsapp: "Написать в WhatsApp",
+      open: "Открыть в Studio",
+    },
   },
 } as const;
 
